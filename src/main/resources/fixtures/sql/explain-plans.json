@@ -1,0 +1,27 @@
+{
+  "tables": {
+    "payment_orders": {
+      "rowCountEstimate": 1842100,
+      "ddl": "CREATE TABLE payment_orders (\n  id BIGINT NOT NULL AUTO_INCREMENT,\n  order_id VARCHAR(64) NOT NULL,\n  merchant_order_no VARCHAR(64) NOT NULL,\n  channel VARCHAR(32) NOT NULL,\n  channel_trade_no VARCHAR(64) NULL,\n  amount DECIMAL(12,2) NOT NULL,\n  status VARCHAR(24) NOT NULL,\n  created_at DATETIME NOT NULL,\n  updated_at DATETIME NOT NULL,\n  PRIMARY KEY (id),\n  UNIQUE KEY uk_order_id (order_id),\n  KEY idx_created_status (created_at, status)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;",
+      "indexes": [
+        { "name": "PRIMARY", "columns": ["id"], "unique": true },
+        { "name": "uk_order_id", "columns": ["order_id"], "unique": true },
+        { "name": "idx_created_status", "columns": ["created_at", "status"], "unique": false }
+      ],
+      "explainForIncidentQuery": {
+        "sql": "EXPLAIN UPDATE payment_orders SET status='PAID', channel_trade_no='ALI202612159981', updated_at=NOW() WHERE merchant_order_no='MCH2026121500891'",
+        "id": 1,
+        "select_type": "UPDATE",
+        "table": "payment_orders",
+        "type": "ALL",
+        "possible_keys": null,
+        "key": null,
+        "key_len": null,
+        "rows": 1842100,
+        "filtered": 10.0,
+        "Extra": "Using where; Using temporary",
+        "diagnosis": "WHERE 子句条件列 merchant_order_no 缺失索引，触发 184 万行全表扫描并在 InnoDB 可重复读隔离级别下对扫描记录加临键锁，加剧行锁竞争与事务持有时间。"
+      }
+    }
+  }
+}

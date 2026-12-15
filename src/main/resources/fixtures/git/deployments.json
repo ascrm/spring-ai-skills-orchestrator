@@ -1,0 +1,57 @@
+{
+  "serviceDependencies": {
+    "api-gateway": {
+      "downstream": ["order-service", "payment-service", "catalog-service"],
+      "timeoutMs": 5000,
+      "blastRadius": "用户支付结果页回调超时、订单确认接口 504 报错"
+    },
+    "order-service": {
+      "upstream": ["api-gateway"],
+      "downstream": ["payment-service"],
+      "retryPolicy": "maxRetries=3, backoff=2000ms, noCircuitBreaker",
+      "riskNote": "payment-service 变慢时会触发 3 倍重试风暴放大下游连接池压力"
+    },
+    "payment-service": {
+      "upstream": ["api-gateway", "order-service"],
+      "downstream": ["mysql-pay-prod (payment_db)", "risk-control-api (external)"],
+      "criticality": "P0 核心支付链路"
+    }
+  },
+  "recentDeployments": [
+    {
+      "deploymentId": "dep-20261215-1405",
+      "service": "payment-service",
+      "version": "v2.18.4",
+      "previousVersion": "v2.18.3",
+      "commitHash": "9f3a2c1",
+      "deployedBy": "ci-cd-bot (triggered by zhangwei)",
+      "deployedAt": "2026-12-15T14:05:00+08:00",
+      "dbSchemaChanged": false,
+      "configChanged": false,
+      "dataFormatCompatibility": "BACKWARD_COMPATIBLE",
+      "rollbackSupported": true,
+      "estimatedRollbackSeconds": 45,
+      "notes": "纯应用层代码发布，无数据库 DDL 变更或不可逆消息格式修改，支持直接一键回滚至 v2.18.3。"
+    },
+    {
+      "deploymentId": "dep-20261214-1825",
+      "service": "payment-service",
+      "version": "v2.18.3",
+      "previousVersion": "v2.18.2",
+      "commitHash": "7c12b08",
+      "deployedAt": "2026-12-14T18:25:00+08:00",
+      "dbSchemaChanged": false,
+      "rollbackSupported": true
+    },
+    {
+      "deploymentId": "dep-20261213-1120",
+      "service": "order-service",
+      "version": "v1.42.1",
+      "previousVersion": "v1.42.0",
+      "commitHash": "4e81d90",
+      "deployedAt": "2026-12-13T11:20:00+08:00",
+      "dbSchemaChanged": false,
+      "rollbackSupported": true
+    }
+  ]
+}

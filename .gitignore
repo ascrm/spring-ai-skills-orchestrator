@@ -1,0 +1,27 @@
+# 本地敏感配置（严禁推送到远程仓库）
+**/application-local.yml
+application-local.yml
+
+# Maven 构建输出
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+
+# IDE 与编辑器
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 前端构建产物与依赖
+frontend/node_modules/
+frontend/dist/

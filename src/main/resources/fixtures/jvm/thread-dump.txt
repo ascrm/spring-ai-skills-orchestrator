@@ -1,0 +1,79 @@
+2026-12-15 14:21:05
+Full thread dump OpenJDK 64-Bit Server VM (21.0.5+11-LTS mixed mode, sharing):
+
+"http-nio-8081-exec-03" #41 daemon prio=5 os_prio=0 tid=0x00007f8a1c001000 nid=0x1103 runnable [0x00007f89d2100000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.Net.poll(Native Method)
+	at sun.nio.ch.NioSocketImpl.park(NioSocketImpl.java:191)
+	at sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:280)
+	at sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:304)
+	at sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+	at java.net.Socket$SocketInputStream.read(Socket.java:1010)
+	at com.acme.pay.client.RiskControlClient.verifyTransaction(RiskControlClient.java:58)
+	at com.acme.pay.service.PaymentCallbackService.handleCallback(PaymentCallbackService.java:59)
+	at com.acme.pay.service.PaymentCallbackService$$SpringCGLIB$$0.handleCallback(<generated>)
+	at com.acme.pay.controller.PaymentCallbackController.receiveCallback(PaymentCallbackController.java:34)
+
+"http-nio-8081-exec-06" #44 daemon prio=5 os_prio=0 tid=0x00007f8a1c004000 nid=0x1106 runnable [0x00007f89d2400000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.Net.poll(Native Method)
+	at sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:280)
+	at com.acme.pay.client.RiskControlClient.verifyTransaction(RiskControlClient.java:58)
+	at com.acme.pay.service.PaymentCallbackService.handleCallback(PaymentCallbackService.java:59)
+
+"http-nio-8081-exec-10" #48 daemon prio=5 os_prio=0 tid=0x00007f8a1c008000 nid=0x110a runnable [0x00007f89d2800000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.Net.poll(Native Method)
+	at sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:280)
+	at com.acme.pay.client.RiskControlClient.verifyTransaction(RiskControlClient.java:58)
+	at com.acme.pay.service.PaymentCallbackService.handleCallback(PaymentCallbackService.java:59)
+
+"http-nio-8081-exec-11" #49 daemon prio=5 os_prio=0 tid=0x00007f8a1c009000 nid=0x110b runnable [0x00007f89d2900000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.Net.poll(Native Method)
+	at sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:280)
+	at com.acme.pay.client.RiskControlClient.verifyTransaction(RiskControlClient.java:58)
+	at com.acme.pay.service.PaymentCallbackService.handleCallback(PaymentCallbackService.java:59)
+
+"http-nio-8081-exec-14" #52 daemon prio=5 os_prio=0 tid=0x00007f8a1c012000 nid=0x1112 timed_waiting [0x00007f89d3200000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for  <0x0000000704a11b20> (a java.util.concurrent.SynchronousQueue$TransferQueue)
+	at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+	at com.zaxxer.hikari.util.ConcurrentBag.borrow(ConcurrentBag.java:152)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:164)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:128)
+	at org.springframework.orm.jpa.JpaTransactionManager.doBegin(JpaTransactionManager.java:418)
+	at com.acme.pay.service.PaymentCallbackService.handleCallback(PaymentCallbackService.java:43)
+
+"http-nio-8081-exec-16" #54 daemon prio=5 os_prio=0 tid=0x00007f8a1c014000 nid=0x1114 timed_waiting [0x00007f89d3400000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(Native Method)
+	at com.zaxxer.hikari.util.ConcurrentBag.borrow(ConcurrentBag.java:152)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:164)
+	at org.springframework.orm.jpa.JpaTransactionManager.doBegin(JpaTransactionManager.java:418)
+	at com.acme.pay.service.PaymentCallbackService.handleCallback(PaymentCallbackService.java:43)
+
+"http-nio-8081-exec-18" #56 daemon prio=5 os_prio=0 tid=0x00007f8a1c016000 nid=0x1116 timed_waiting [0x00007f89d3600000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(Native Method)
+	at com.zaxxer.hikari.util.ConcurrentBag.borrow(ConcurrentBag.java:152)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:164)
+	at org.springframework.orm.jpa.JpaTransactionManager.doBegin(JpaTransactionManager.java:418)
+	at com.acme.pay.service.PaymentCallbackService.handleCallback(PaymentCallbackService.java:43)
+
+"HikariPool-1 housekeeper" #29 daemon prio=5 os_prio=0 tid=0x00007f8a18040000 nid=0x1029 timed_waiting [0x00007f89d0900000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+	at com.zaxxer.hikari.pool.HikariPool$HouseKeeper.run(HikariPool.java:786)
+
+"G1 Main Marker" os_prio=0 cpu=124.20ms elapsed=950.11s tid=0x00007f8a14080000 nid=0x0f10 runnable
+
+"VM Periodic Task Thread" os_prio=2 cpu=412.80ms elapsed=950.10s tid=0x00007f8a140f0000 nid=0x0f18 waiting on condition
+
+SUMMARY_COUNTS:
+  total_tomcat_workers=65
+  runnable_on_risk_control_socket_read=20
+  timed_waiting_on_hikari_pool_borrow=45
+  deadlocks_detected=0

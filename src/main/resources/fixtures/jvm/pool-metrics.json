@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-15T14:21:05+08:00",
+  "service": "payment-service",
+  "version": "v2.18.4",
+  "hikariPool": {
+    "poolName": "HikariPool-1",
+    "maximumPoolSize": 20,
+    "minimumIdle": 5,
+    "connectionTimeoutMs": 3000,
+    "activeConnections": 20,
+    "idleConnections": 0,
+    "threadsAwaitingConnection": 47,
+    "connectionTimeoutsLastMinute": 312,
+    "avgConnectionHoldTimeMs": 15420
+  },
+  "jvm": {
+    "heapUsedMb": 1188,
+    "heapMaxMb": 2048,
+    "heapUsagePercent": 58.0,
+    "gcAlgorithm": "G1GC",
+    "youngGcCountLast5m": 6,
+    "youngGcAvgPauseMs": 11.4,
+    "fullGcCount": 0,
+    "processCpuUsagePercent": 14.2
+  }
+}

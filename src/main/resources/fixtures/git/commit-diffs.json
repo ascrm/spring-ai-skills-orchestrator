@@ -1,0 +1,14 @@
+{
+  "9f3a2c1": {
+    "author": "zhangwei",
+    "timestamp": "2026-12-15T13:55:18+08:00",
+    "message": "feat(payment): integrate synchronous risk control verification in callback flow",
+    "diff": "--- a/src/main/java/com/acme/pay/service/PaymentCallbackService.java\n+++ b/src/main/java/com/acme/pay/service/PaymentCallbackService.java\n@@ -48,11 +48,22 @@ public class PaymentCallbackService {\n         if (\"PAID\".equals(order.getStatus())) {\n             return CallbackResult.alreadyPaid(order.getOrderId());\n         }\n+\n+        // Added synchronous HTTP risk verification inside @Transactional\n+        RiskVerifyResponse riskResult = riskControlClient.verifyTransaction(\n+                order.getMerchantOrderNo(),\n+                order.getAmount(),\n+                request.clientIp()\n+        );\n+        if (!riskResult.passed()) {\n+            paymentOrderRepository.markRiskBlocked(order.getOrderId(), riskResult.reason());\n+            return CallbackResult.rejected(order.getOrderId(), riskResult.reason());\n+        }\n \n-        int updated = paymentOrderRepository.updateStatusById(\n-                order.getId(), \"PAID\", request.channelTradeNo(), Instant.now());\n+        int updated = paymentOrderRepository.updateStatusByMerchantOrderNo(\n+                request.merchantOrderNo(), \"PAID\", request.channelTradeNo(), Instant.now());\n         if (updated == 0) {\n             throw new IllegalStateException(\"Concurrent status update conflict\");\n         }\n--- a/src/main/java/com/acme/pay/client/RiskControlClient.java\n+++ b/src/main/java/com/acme/pay/client/RiskControlClient.java\n@@ -18,6 +18,9 @@ public class RiskControlClient {\n+    // Uses default RestTemplate timeout (connectTimeout=5000ms, readTimeout=30000ms)\n+    // No circuit breaker or fallback configured"
+  },
+  "4e81d90": {
+    "author": "wanghao",
+    "timestamp": "2026-12-13T11:05:10+08:00",
+    "message": "fix(order): configure retry interceptor on PaymentClient",
+    "diff": "--- a/src/main/java/com/acme/order/client/PaymentClient.java\n+++ b/src/main/java/com/acme/order/client/PaymentClient.java\n@@ -29,6 +29,8 @@ public class PaymentClient {\n+    // Retry up to 3 times on SocketTimeoutException with 2000ms fixed backoff\n+    private static final int MAX_RETRIES = 3;"
+  }
+}

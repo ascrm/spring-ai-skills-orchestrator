@@ -1,0 +1,40 @@
+[
+  {
+    "hash": "9f3a2c1",
+    "author": "zhangwei",
+    "timestamp": "2026-12-15T13:55:18+08:00",
+    "message": "feat(payment): integrate synchronous risk control verification in callback flow",
+    "changedFiles": [
+      "src/main/java/com/acme/pay/service/PaymentCallbackService.java",
+      "src/main/java/com/acme/pay/client/RiskControlClient.java",
+      "src/main/java/com/acme/pay/repository/PaymentOrderRepository.java"
+    ]
+  },
+  {
+    "hash": "7c12b08",
+    "author": "liujia",
+    "timestamp": "2026-12-14T18:20:44+08:00",
+    "message": "chore(metrics): add callback queue depth gauge to MetricsJob",
+    "changedFiles": [
+      "src/main/java/com/acme/pay/metrics/MetricsJob.java"
+    ]
+  },
+  {
+    "hash": "4e81d90",
+    "author": "wanghao",
+    "timestamp": "2026-12-13T11:05:10+08:00",
+    "message": "fix(order): configure retry interceptor on PaymentClient",
+    "changedFiles": [
+      "src/main/java/com/acme/order/client/PaymentClient.java"
+    ]
+  },
+  {
+    "hash": "2a09f55",
+    "author": "zhangwei",
+    "timestamp": "2026-12-12T16:40:00+08:00",
+    "message": "refactor(payment): extract CallbackResult factory methods",
+    "changedFiles": [
+      "src/main/java/com/acme/pay/dto/CallbackResult.java"
+    ]
+  }
+]

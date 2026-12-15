@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-skills-orchestrator
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:sk-placeholder}
+      base-url: ${OPENAI_BASE_URL:https://api.deepseek.com}
+      chat:
+        options:
+          model: ${MAIN_MODEL:deepseek-flash}
+          temperature: 0.2
+
+orchestrator:
+  main-model: ${MAIN_MODEL:deepseek-flash}
+  subagent-model: ${SUBAGENT_MODEL:${MAIN_MODEL:deepseek-flash}}
+  temperature: 0.2
+  max-main-turns: 10
+  max-subagent-turns: 6
+  subagent-timeout-seconds: 90
+  external-skills-dir: ${ORCHESTRATOR_SKILLS_DIR:}
+  max-sessions: 50
